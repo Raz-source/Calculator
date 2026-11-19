@@ -4,7 +4,7 @@
              x:Class="Calculator.Calculator"
              Title="Calculator">
     <VerticalStackLayout>
-        <Entry x:Name="Equation"/>
+        <Label x:Name="Equation"/>
         <Grid RowDefinitions="150,150,150,150" ColumnDefinitions="150,150,150,150" >
             <Button Grid.Row="0" Grid.Column="0"  Text="7" HeightRequest="75" WidthRequest="125" Clicked="Num_Clicked"/>
             <Button Grid.Row="0" Grid.Column="1"  Text="8" HeightRequest="75" WidthRequest="125" Clicked="Num_Clicked"/>

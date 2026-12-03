@@ -8,7 +8,7 @@ public partial class Calculator : ContentPage
     }
     List<float> nums = new List<float>();
     List<string> func = new List<string>();
-    private int result;
+    private float result;
     bool HasBeenDone = false;
     int num = 0;
     bool LastClickisFunc = false;
@@ -17,13 +17,17 @@ public partial class Calculator : ContentPage
         if (HasBeenDone)
         {
             HasBeenDone = false;
-            List<float> nums = new List<float>();
-            List<string> func = new List<string>();
+            nums.Clear();
+            func.Clear();
+            num = 0;
+            Equation.Text = "";
         }
+        
         LastClickisFunc = false;
         Button dig = (Button)sender;
-        num = num * 10 + int.Parse(dig.Text);
-        Equation.Text += num;
+        int Dig = int.Parse(dig.Text);
+        num = (num * 10) + Dig;
+        Equation.Text += Dig.ToString();
 
     }
 
@@ -31,12 +35,14 @@ public partial class Calculator : ContentPage
     {
         if (!LastClickisFunc && Equation.Text != "")
         {
-            Button gotten = (Button)sender;
-            string smth = gotten.ToString();
+            Button button = (Button)sender;
+            string smth = button.Text;
             LastClickisFunc = true;
             Equation.Text += smth;
             func.Add(smth);
             nums.Add(num);
+            num = 0;
+
         }
         return;
 
@@ -45,7 +51,12 @@ public partial class Calculator : ContentPage
     private void Clear(object sender, EventArgs e)
     {
         Button Ca = (Button)sender;
-
+        Equation.Text = "";
+        nums.Clear();
+        func.Clear();
+        HasBeenDone = false;
+        LastClickisFunc = false;
+        num = 0;
 
     }
 
@@ -54,7 +65,57 @@ public partial class Calculator : ContentPage
         Button eq = (Button)sender;
         if (!LastClickisFunc && Equation.Text != "")
         {
-            
+      
+            nums.Add(num);
+    
+            int i = 0;
+            while(i < func.Count)
+            {
+                if (func[i] == "*")
+                {
+                    nums[i] = (nums[i] * nums[i + 1]);
+                    func.RemoveAt(i);
+                    nums.RemoveAt(i+1);
+                }
+                else if (func[i] == "/")
+                {
+                    nums[i] =(nums[i] / nums[i + 1]);
+                    nums.RemoveAt(i + 1);
+                    func.RemoveAt(i);
+                }
+                else
+                {
+                    i++;
+                }
+                    
+            }
+            int j = 0;
+            while(j < func.Count)
+            {
+                if (func[j] == "+")
+                {
+                    nums[j] = (nums[j] + nums[j + 1]);
+                    nums.RemoveAt(j + 1);
+                    func.RemoveAt(j);
+                }
+                else if (func[j] == "-")
+                {
+                    nums[j] = (nums[j] - nums[j + 1]);
+                    nums.RemoveAt(j + 1);
+                    func.RemoveAt(j);
+                }
+                else
+                    j++;
+            }
+            result = nums[0];
+
+
+
+
+            // prepare to next eq
+            HasBeenDone = true;
+
+
         }
         Equation.Text = result.ToString();
 

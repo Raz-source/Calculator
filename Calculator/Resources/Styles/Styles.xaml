@@ -4,6 +4,40 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
+    <Style x:Key="numButtonStyle" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource Numcolor}"/>
+        <Setter Property="TextColor" Value="{StaticResource White}"/>
+        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="WidthRequest" Value="90"/>
+        <Setter Property="HeightRequest" Value="40"/>
+    </Style>
+
+    <Style x:Key="funcButtonStyle" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource Funccolor}"></Setter>
+        <Setter Property="FontSize" Value="20"></Setter>
+        <Setter Property="WidthRequest" Value="90"/>
+        <Setter Property="HeightRequest" Value="40"/>
+    </Style>
+
+    <Style x:Key="EqButtonStyle" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource Eqcolor}"></Setter>
+        <Setter Property="FontSize" Value="20"></Setter>
+        <Setter Property="WidthRequest" Value="90"/>
+        <Setter Property="HeightRequest" Value="40"/>
+    </Style>
+
+    <Style x:Key="CButtonStyle" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource Ccolor}"></Setter>
+        <Setter Property="FontSize" Value="20"></Setter>
+        <Setter Property="WidthRequest" Value="90"/>
+        <Setter Property="HeightRequest" Value="40"/>
+    </Style>
+    
+    <Style x:Key="LabelStyle" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource LabelTextcolor}"/>
+        <Setter Property="FontSize" Value="20"/>
+    </Style>
+
     <Style TargetType="ActivityIndicator">
         <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
     </Style>
